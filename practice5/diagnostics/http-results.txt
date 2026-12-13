@@ -1,0 +1,159 @@
+=== GET главная страница ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100  1994  100  1994    0     0   720k      0 --:--:-- --:--:-- --:--:--  973k
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.2
+Date: Sun, 13 Dec 2026 11:16:30 GMT
+Content-type: text/html
+Content-Length: 1994
+Last-Modified: Sun, 13 Dec 2026 11:06:51 GMT
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TaskMaster — Главная</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f1f5f9;
+            margin: 0;
+            padding: 50px;
+            text-align: center;
+        }
+        .container {
+            max-width: 650px;
+            margin: auto;
+            padding: 35px;
+            background: white;
+            border-radius: 15px;
+        }
+        h1 { color: #2563eb; }
+        button {
+            padding: 12px 25px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+        #result { margin-top: 20px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TaskMaster</h1>
+        <p>Система управления задачами</p>
+
+        <h3>Возможности приложения:</h3>
+        <p>Добавление задач</p>
+        <p>Просмотр задач</p>
+        <p>Удаление задач</p>
+        <p>Отметка выполненных задач</p>
+
+        <button onclick="checkConnection()">Проверить соединение</button>
+        <p id="result">Ожидание проверки...</p>
+    </div>
+
+    <script>
+        async function checkConnection() {
+            const result = document.getElementById("result");
+
+            try {
+                const response = await fetch("data.json");
+                if (!response.ok) {
+                    throw new Error("HTTP " + response.status);
+                }
+
+                const data = await response.json();
+                result.textContent = data.message;
+            } catch (error) {
+                result.textContent = "Ошибка: " + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
+
+=== GET data.json ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    86  100    86    0     0  61826      0 --:--:-- --:--:-- --:--:-- 86000
+HTTP/1.0 200 OK
+Server: SimpleHTTP/0.6 Python/3.14.2
+Date: Sun, 13 Dec 2026 11:16:30 GMT
+Content-type: application/json
+Content-Length: 86
+Last-Modified: Sun, 13 Dec 2026 11:07:03 GMT
+
+{
+  "status": "ok",
+  "message": "Учебная страница работает"
+}
+
+=== GET missing.json ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100   460  100   460    0     0   316k      0 --:--:-- --:--:-- --:--:--  449k
+HTTP/1.0 404 File not found
+Server: SimpleHTTP/0.6 Python/3.14.2
+Date: Sun, 13 Dec 2026 11:16:30 GMT
+Connection: close
+Content-Type: text/html;charset=utf-8
+Content-Length: 460
+
+<!DOCTYPE HTML>
+<html lang="en">
+    <head>
+        <meta charset="utf-8">
+        <style type="text/css">
+            :root {
+                color-scheme: light dark;
+            }
+        </style>
+        <title>Error response</title>
+    </head>
+    <body>
+        <h1>Error response</h1>
+        <p>Error code: 404</p>
+        <p>Message: File not found.</p>
+        <p>Error code explanation: 404 - Nothing matches the given URI.</p>
+    </body>
+</html>
+
+=== GET внешний API ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0100    83  100    83    0     0    186      0 --:--:-- --:--:-- --:--:--   186
+HTTP/2 200 
+date: Sun, 13 Dec 2026 11:16:32 GMT
+content-type: application/json; charset=utf-8
+content-length: 83
+access-control-allow-credentials: true
+cache-control: max-age=43200
+etag: W/"53-hfEnumeNh6YirfjyjaujcOPPT+s"
+expires: -1
+pragma: no-cache
+vary: Origin, Accept-Encoding
+x-content-type-options: nosniff
+x-powered-by: Express
+x-ratelimit-limit: 3600000
+x-ratelimit-remaining: 3599999
+x-ratelimit-reset: 1790812826
+age: 5
+accept-ranges: bytes
+cf-cache-status: HIT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=w9SH7xuL5tf65MufWdfWoYp05hPBU144B1qctIrczh6LqoXWRwMVxasUcDIhV74z18kTk0AJeu36xEGv5Pt%2BVAVvsdYxVzuO1jOEh0Esd6Xzrx%2BOBvISsuCPIyPejYOUvRCAkm2YgddqLbQK5Nb9"}]}
+server: cloudflare
+cf-ray: a6948ea6db37d17b-WAW
+alt-svc: h3=":443"; ma=86400
+
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}

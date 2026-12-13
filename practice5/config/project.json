@@ -1,0 +1,12 @@
+{
+  "name": "TaskMaster",
+  "version": "1.0.0",
+  "developer": "yuravunokurov",
+  "features": [
+    "Добавление задач",
+    "Просмотр задач",
+    "Удаление задач",
+    "Отметка выполненных задач"
+  ],
+  "debug": true
+}

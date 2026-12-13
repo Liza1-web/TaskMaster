@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+    <name>TaskMaster</name>
+    <version>1.0.0</version>
+    <developer>yuravunokurov</developer>
+    <features>
+        <feature>Добавление задач</feature>
+        <feature>Просмотр задач</feature>
+        <feature>Удаление задач</feature>
+        <feature>Отметка выполненных задач</feature>
+    </features>
+    <debug>true</debug>
+</project>

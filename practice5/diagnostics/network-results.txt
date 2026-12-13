@@ -1,0 +1,59 @@
+=== PING ===
+PING example.com (172.66.147.243): 56 data bytes
+Request timeout for icmp_seq 0
+Request timeout for icmp_seq 1
+Request timeout for icmp_seq 2
+
+--- example.com ping statistics ---
+4 packets transmitted, 0 packets received, 100.0% packet loss
+=== CURL HEAD ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+HTTP/2 200 
+date: Sun, 13 Dec 2026 11:04:37 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+last-modified: Thu, 10 Dec 2026 21:00:20 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+age: 3847
+cf-cache-status: HIT
+cf-ray: a6947d32f81cb11b-VNO
+alt-svc: h3=":443"; ma=86400
+
+=== JSON API ===
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0  0     0    0     0    0     0      0      0 --:--:--  0:00:01 --:--:--     0100    83  100    83    0     0     52      0  0:00:01  0:00:01 --:--:--    52
+HTTP/2 200 
+date: Sun, 13 Dec 2026 11:04:39 GMT
+content-type: application/json; charset=utf-8
+content-length: 83
+access-control-allow-credentials: true
+cache-control: max-age=43200
+etag: W/"53-hfEnumeNh6YirfjyjaujcOPPT+s"
+expires: -1
+pragma: no-cache
+vary: Origin, Accept-Encoding
+x-content-type-options: nosniff
+x-powered-by: Express
+x-ratelimit-limit: 3600000
+x-ratelimit-remaining: 3599999
+x-ratelimit-reset: 1790812826
+age: 4
+accept-ranges: bytes
+cf-cache-status: HIT
+nel: {"report_to":"cf-nel","success_fraction":0.0,"max_age":604800}
+report-to: {"group":"cf-nel","max_age":604800,"endpoints":[{"url":"https://a.nel.cloudflare.com/report/v4?s=0v5%2BLeyHqYwYyaDNc%2FG%2FLCIoj6EEMCxd3rm8cUNPSOYCShiRJmIg0uCPPvdjEeOxipeSwR%2F6R7QcIadtg1WgPUyBewdb5Pfrq4LeXx%2BiSXCaXOE%2B1Uro0nw7xmNXdzuleM47%2FZOgRjaC5CLamHEm"}]}
+server: cloudflare
+cf-ray: a6947d3cf9d2028c-WAW
+alt-svc: h3=":443"; ma=86400
+
+{
+  "userId": 1,
+  "id": 1,
+  "title": "delectus aut autem",
+  "completed": false
+}=== TCP 443 ===
+Connection to example.com port 443 [tcp/https] succeeded!
