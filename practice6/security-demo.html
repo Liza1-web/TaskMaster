@@ -1,0 +1,59 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Проверка защиты от XSS</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 650px;
+            margin: 60px auto;
+            padding: 20px;
+            background: #f3f5f8;
+        }
+        input, button {
+            padding: 12px;
+            margin-top: 10px;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        button {
+            background: #2457a7;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        #output {
+            margin-top: 20px;
+            padding: 15px;
+            background: white;
+            border: 1px solid #ccc;
+            min-height: 30px;
+            overflow-wrap: anywhere;
+        }
+    </style>
+</head>
+<body>
+    <h2>Проверка защиты от XSS</h2>
+    <p>Введите текст или HTML-код для проверки:</p>
+
+    <input id="userInput" type="text"
+           placeholder="Введите тестовый текст">
+
+    <button onclick="showText()">Показать результат</button>
+
+    <h3>Результат:</h3>
+    <div id="output"></div>
+
+    <script>
+        function showText() {
+            const input = document.getElementById("userInput").value;
+
+            // Безопасный вывод пользовательского ввода
+            document.getElementById("output").textContent = input;
+        }
+    </script>
+</body>
+</html>
